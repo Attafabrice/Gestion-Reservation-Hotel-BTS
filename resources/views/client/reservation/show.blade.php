@@ -4,7 +4,7 @@
 
 @section('client-content')
 <div class="container py-5">
-    <h2 class="fw-bold mb-4">Détail de la réservation #{{ $reservation->id }}</h2>
+    <h2 class="fw-bold mb-4">Détail de la réservation</h2>
 
     @php
         $isPassage = strtolower(trim($reservation->typeReservation->libelle ?? '')) === 'passage';

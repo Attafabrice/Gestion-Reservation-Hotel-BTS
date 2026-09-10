@@ -10,7 +10,6 @@
         <table class="table table-bordered table-striped align-middle">
             <thead class="table-dark">
                 <tr>
-                    <th>#</th>
                     <th>Code</th>
                     <th>Chambre</th>
                     <th>Type</th>
@@ -39,7 +38,6 @@
                     $dejaPaye = $reservation->paiements->where('statut', 'paye')->count() > 0;
                 @endphp
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
                     <td>
                         <span class="badge bg-secondary font-monospace">
                             {{ $reservation->code_reservation }}
@@ -83,6 +81,9 @@
                                 </span>
                             @else
                                 <span class="badge bg-danger">Non payé</span>
+                                <button onclick="window.print()" class="btn btn-outline-secondary">
+                                    <i class="bi bi-printer me-1"></i> Imprimer
+                                </button>
                             @endif
                         @else
                             <span class="text-muted">—</span>

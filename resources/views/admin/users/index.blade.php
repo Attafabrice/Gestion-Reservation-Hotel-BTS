@@ -18,7 +18,7 @@
 <table class="table table-bordered table-striped">
     <thead class="table-dark">
         <tr>
-            <th>#</th>
+          
             <th>Nom complet</th>
             <th>Email</th>
             <th>Téléphone</th>
@@ -30,7 +30,6 @@
     <tbody>
         @foreach($users as $user)
         <tr>
-            <td>{{ $user->id }}</td>
             <td>{{ $user->nom }} {{ $user->prenoms }}</td>
             <td>{{ $user->email }}</td>
             <td>{{ $user->telephone }}</td>
@@ -42,13 +41,13 @@
             </td>
             <td>
                 <div class="d-flex gap-1">
-                    {{-- ✅ Éditer --}}
+                    {{-- Éditer --}}
                     <a href="{{ route('admin.users.edit', $user) }}"
                        class="btn btn-sm btn-warning" title="Éditer">
                         <i class="bi bi-pencil"></i>
                     </a>
 
-                    {{-- ✅ Activer / Désactiver --}}
+                    {{-- Activer / Désactiver --}}
                     <form action="{{ route('admin.users.toggle-status', $user) }}"
                           method="POST" class="d-inline">
                         @csrf
@@ -60,7 +59,7 @@
                         </button>
                     </form>
 
-                    {{-- ✅ Supprimer --}}
+                    {{-- Supprimer --}}
                     <form action="{{ route('admin.users.destroy', $user) }}"
                           method="POST" class="d-inline"
                           onsubmit="return confirm('Supprimer cet utilisateur ?')">

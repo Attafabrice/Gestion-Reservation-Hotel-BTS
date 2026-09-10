@@ -96,19 +96,12 @@ Route::get('/admin', function () {
 })->name('admin.home');
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
-    // Tableau de bord
+
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
-    // Gestion des types de chambres
     Route::resource('type_chambres', TypeChambreController::class)->except(['show']);
-
-    // Gestion des types de réservation
     Route::resource('types_reservation', TypeReservationController::class);
-
-    // Gestion des tarifs
     Route::resource('tarifs', TarifController::class)->except(['show']);
 
-    // Gestion des chambres
     Route::resource('chambres', ChambreController::class)->except(['show']);
 
     // Gestion des réservations (admin)

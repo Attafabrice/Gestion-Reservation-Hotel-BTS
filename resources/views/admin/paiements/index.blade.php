@@ -13,7 +13,6 @@
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>#ID</th>
                         <th>Client</th>
                         <th>Chambre</th>
                         <th>Montant</th>
@@ -40,7 +39,6 @@
                         };
                     @endphp
                     <tr>
-                        <td class="text-muted">#{{ $paiement->id }}</td>
                         <td>{{ $paiement->reservation->user->nom ?? '—' }}</td>
                         <td>Chambre {{ $paiement->reservation->chambre->numero ?? '—' }}</td>
                         <td class="fw-semibold">

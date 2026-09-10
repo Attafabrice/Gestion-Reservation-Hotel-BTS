@@ -1,125 +1,736 @@
 @extends('layouts.admin')
+
+@section('title', 'Créer une réservation - Grandoria')
+
 @section('admin-content')
 
-    {{-- Flatpickr CSS --}}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
+{{-- Flatpickr CSS --}}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
-    <h2>Créer une réservation</h2>
+<style>
+/* ============================================
+   ADMIN - CRÉER RÉSERVATION
+   ============================================ */
+
+.reservation-create-page {
+    padding: 10px 0;
+}
+
+/* ===== HEADER PAGE ===== */
+.reservation-create-page .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.reservation-create-page .page-header h2 {
+    color: #345b50;
+    font-weight: 800;
+    font-size: 1.7rem;
+    margin: 0 0 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reservation-create-page .page-header h2 i {
+    color: #436e62;
+}
+
+.reservation-create-page .page-header .subtitle {
+    color: #6c757d;
+    font-size: 0.88rem;
+}
+
+.reservation-create-page .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    color: #436e62;
+    border: 2px solid #436e62;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.reservation-create-page .btn-back:hover {
+    background: #436e62;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 110, 98, 0.3);
+}
+
+.reservation-create-page .btn-back i {
+    transition: transform 0.3s ease;
+}
+
+.reservation-create-page .btn-back:hover i {
+    transform: translateX(-4px);
+}
+
+/* ===== CARTES ===== */
+.reservation-create-page .form-card,
+.reservation-create-page .info-sidebar {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(67, 110, 98, 0.08);
+    border: none;
+    overflow: hidden;
+}
+
+.reservation-create-page .form-card {
+    position: relative;
+}
+
+.reservation-create-page .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #436e62 0%, #345b50 100%);
+}
+
+.reservation-create-page .form-card .card-body {
+    padding: 32px 35px;
+}
+
+.reservation-create-page .info-sidebar {
+    position: sticky;
+    top: 90px;
+}
+
+.reservation-create-page .info-sidebar .card-body {
+    padding: 25px 28px;
+}
+
+.reservation-create-page .info-sidebar h6 {
+    color: #345b50;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reservation-create-page .info-sidebar h6 i {
+    color: #436e62;
+    font-size: 1.2rem;
+}
+
+/* ===== SECTIONS FORMULAIRE ===== */
+.reservation-create-page .form-section {
+    margin-bottom: 28px;
+}
+
+.reservation-create-page .form-section-title {
+    color: #6c757d;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reservation-create-page .form-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e9ecef;
+}
+
+/* ===== LABELS ===== */
+.reservation-create-page .form-label {
+    color: #345b50;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.reservation-create-page .form-label .required {
+    color: #dc3545;
+    font-size: 1rem;
+}
+
+/* ===== INPUTS ===== */
+.reservation-create-page .form-control,
+.reservation-create-page .form-select {
+    border-radius: 10px;
+    border: 1px solid #e0e5e3;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    transition: all 0.3s ease;
+    color: #345b50;
+    background: #f8f9fa;
+}
+
+.reservation-create-page .form-control:focus,
+.reservation-create-page .form-select:focus {
+    border-color: #436e62;
+    background: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(67, 110, 98, 0.12);
+}
+
+.reservation-create-page .form-control::placeholder {
+    color: #adb5bd;
+}
+
+.reservation-create-page .form-select:disabled,
+.reservation-create-page .form-control:disabled {
+    background: #eef2f0;
+    color: #6c757d;
+    cursor: not-allowed;
+}
+
+/* ===== RECAP PRIX ===== */
+.reservation-create-page .price-recap {
+    background: linear-gradient(135deg, #eef2f0 0%, #f8f9fa 100%);
+    border-radius: 14px;
+    padding: 22px 25px;
+    margin-top: 28px;
+    margin-bottom: 25px;
+    border-left: 4px solid #436e62;
+}
+
+.reservation-create-page .price-recap .recap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.reservation-create-page .price-recap .recap-item {
+    padding: 8px 0;
+}
+
+.reservation-create-page .price-recap .recap-item .recap-label {
+    color: #6c757d;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+}
+
+.reservation-create-page .price-recap .recap-item .recap-value {
+    color: #345b50;
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+.reservation-create-page .price-recap .recap-item .recap-value.total-value {
+    color: #436e62;
+    font-size: 1.3rem;
+}
+
+.reservation-create-page .price-recap .text-danger {
+    color: #dc3545 !important;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    display: block;
+    text-align: center;
+}
+
+/* ===== BOUTONS ===== */
+.reservation-create-page .btn-create {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #436e62;
+    color: #ffffff;
+    border: 2px solid #436e62;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.reservation-create-page .btn-create::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.reservation-create-page .btn-create:hover::after {
+    left: 100%;
+}
+
+.reservation-create-page .btn-create:hover {
+    background: #345b50;
+    border-color: #345b50;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(52, 91, 80, 0.35);
+}
+
+.reservation-create-page .btn-cancel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8f9fa;
+    color: #6c757d;
+    border: 2px solid #e9ecef;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.reservation-create-page .btn-cancel:hover {
+    background: #e9ecef;
+    color: #495057;
+    border-color: #dee2e6;
+    transform: translateY(-2px);
+}
+
+/* ===== ALERTES ===== */
+.reservation-create-page .alert-custom {
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+    border: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.reservation-create-page .alert-custom.danger {
+    background: #fde8e8;
+    color: #842029;
+    border-left: 4px solid #dc3545;
+}
+
+.reservation-create-page .alert-custom ul {
+    padding-left: 20px;
+    margin: 6px 0 0;
+}
+
+.reservation-create-page .alert-custom li {
+    margin-bottom: 4px;
+}
+
+.reservation-create-page .alert-custom i {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* ===== SIDEBAR INFO ===== */
+.reservation-create-page .steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.reservation-create-page .steps-list li {
+    padding: 12px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    border-bottom: 1px dashed #e9ecef;
+}
+
+.reservation-create-page .steps-list li:last-child {
+    border-bottom: none;
+}
+
+.reservation-create-page .steps-list .step-number {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    background: linear-gradient(135deg, #436e62 0%, #345b50 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.82rem;
+    box-shadow: 0 4px 12px rgba(67, 110, 98, 0.3);
+}
+
+.reservation-create-page .steps-list .step-content {
+    flex: 1;
+}
+
+.reservation-create-page .steps-list .step-content strong {
+    color: #345b50;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.reservation-create-page .steps-list .step-content span {
+    color: #6c757d;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+/* ===== FLATPICKR ===== */
+.flatpickr-calendar {
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(67, 110, 98, 0.2);
+    border: 1px solid #e0e5e3;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+    background: #436e62;
+    border-color: #436e62;
+}
+
+.flatpickr-day.selected:hover {
+    background: #345b50;
+    border-color: #345b50;
+}
+
+.flatpickr-day.today {
+    border-color: #436e62;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 991px) {
+    .reservation-create-page .info-sidebar {
+        position: relative;
+        top: auto;
+        margin-top: 25px;
+    }
+    .reservation-create-page .form-card .card-body {
+        padding: 25px 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .reservation-create-page .page-header h2 {
+        font-size: 1.4rem;
+    }
+    .reservation-create-page .btn-back {
+        padding: 8px 16px;
+        font-size: 0.82rem;
+    }
+    .reservation-create-page .price-recap .recap-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .reservation-create-page .price-recap .recap-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 0;
+        border-bottom: 1px dashed #d5ddd9;
+    }
+    .reservation-create-page .price-recap .recap-item:last-child {
+        border-bottom: none;
+    }
+    .reservation-create-page .price-recap .recap-item .recap-label {
+        margin-bottom: 0;
+        text-align: left;
+    }
+    .reservation-create-page .btn-create,
+    .reservation-create-page .btn-cancel {
+        flex: 1;
+        justify-content: center;
+    }
+}
+</style>
+
+<div class="reservation-create-page">
+
+    {{-- HEADER PAGE --}}
+    <div class="page-header">
+        <div>
+            <h2>
+                <i class="bi bi-plus-circle-fill"></i>
+                Créer une réservation
+            </h2>
+            <div class="subtitle">
+                Remplissez le formulaire pour créer une nouvelle réservation
+            </div>
+        </div>
+        <a href="{{ route('admin.reservations.index') }}" class="btn-back">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+    </div>
+
+    {{-- ALERTES --}}
     @if(session('error'))
-        <div class="alert alert-danger">{{ session('error') }}</div>
-    @endif
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+        <div class="alert-custom danger">
+            <i class="bi bi-exclamation-circle-fill"></i>
+            <span>{{ session('error') }}</span>
         </div>
     @endif
 
-<form action="{{ route('admin.reservations.store') }}" method="POST">
-    @csrf
-
-    {{-- CLIENT --}}
-    <div class="mb-3">
-        <label>Client</label>
-        <select name="user_id" class="form-control" required>
-            <option value="">-- Choisir --</option>
-            @foreach($users as $user)
-                <option value="{{ $user->id }}" {{ old('user_id') == $user->id ? 'selected' : '' }}>
-                    {{ $user->nom }}
-                </option>
-            @endforeach
-        </select>
-    </div>
-
-    {{-- TYPE DE RESERVATION (en premier pour conditionner l'affichage) --}}
-    <div class="mb-3">
-        <label>Type de réservation</label>
-        <select name="type_reservation_id" id="type_reservation" class="form-control" required>
-            <option value="">-- Choisir --</option>
-            @foreach($types as $type)
-                <option value="{{ $type->id }}"
-                    data-libelle="{{ strtolower($type->libelle) }}"
-                    {{ old('type_reservation_id') == $type->id ? 'selected' : '' }}>
-                    {{ $type->libelle }}
-                </option>
-            @endforeach
-        </select>
-    </div>
-
-    {{-- DATE DEBUT --}}
-    <div class="mb-3">
-        <label>Date début</label>
-        <input type="text" name="date_debut" id="date_debut" class="form-control"
-               placeholder="Choisir une date" value="{{ old('date_debut') }}" required>
-    </div>
-
-    {{-- DATE FIN (cachée pour passage) --}}
-    <div class="mb-3" id="bloc_date_fin">
-        <label>Date fin</label>
-        <input type="text" name="date_fin" id="date_fin" class="form-control"
-               placeholder="Choisir une date" value="{{ old('date_fin') }}">
-    </div>
-
-    {{-- HEURES (visibles uniquement pour passage) --}}
-    <div class="mb-3 d-none" id="bloc_heures">
-        <div class="row">
-            <div class="col-md-6">
-                <label>Heure d'arrivée</label>
-                <input type="time" name="heure_debut" id="heure_debut" class="form-control"
-                       value="{{ old('heure_debut') }}">
-            </div>
-            <div class="col-md-6">
-                <label>Heure de départ</label>
-                <input type="time" name="heure_fin" id="heure_fin" class="form-control"
-                       value="{{ old('heure_fin') }}">
+    @if($errors->any())
+        <div class="alert-custom danger">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <div>
+                <strong>Erreurs de validation :</strong>
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
         </div>
-    </div>
+    @endif
 
-    {{-- TYPE DE CHAMBRE --}}
-    <div class="mb-3">
-        <label>Type de chambre</label>
-        <select id="type_chambre" name="type_chambre_id" class="form-control" required>
-            <option value="">-- Choisir --</option>
-            @foreach($datas as $data)
-                <option value="{{ $data->id }}" {{ old('type_chambre_id') == $data->id ? 'selected' : '' }}>
-                    {{ $data->libelle }}
-                </option>
-            @endforeach
-        </select>
-    </div>
+    <div class="row g-4">
 
-    {{-- CHAMBRE --}}
-    <div class="mb-3">
-        <label>Chambre</label>
-        <select name="chambre_id" id="chambre" class="form-control" required>
-            <option value="">-- Choisir les dates et le type d'abord --</option>
-        </select>
-    </div>
+        {{-- FORMULAIRE --}}
+        <div class="col-lg-8">
+            <div class="form-card">
+                <div class="card-body">
 
-    {{-- RECAP PRIX --}}
-    <div class="mt-3 p-3 border rounded bg-light">
-        <div id="recap_sejour">
-            <p class="mb-1">Nuits : <strong id="jours">0</strong></p>
+                    <form action="{{ route('admin.reservations.store') }}" method="POST">
+                        @csrf
+
+                        {{-- SECTION CLIENT --}}
+                        <div class="form-section">
+                            <div class="form-section-title">
+                                <i class="bi bi-person-fill"></i> Client
+                            </div>
+                            <div class="mb-0">
+                                <label class="form-label">
+                                    <i class="bi bi-person-fill text-muted"></i>
+                                    Sélectionner un client <span class="required">*</span>
+                                </label>
+                                <select name="user_id" class="form-select" required>
+                                    <option value="">-- Choisir un client --</option>
+                                    @foreach($users as $user)
+                                        <option value="{{ $user->id }}" {{ old('user_id') == $user->id ? 'selected' : '' }}>
+                                            {{ $user->nom }} {{ $user->prenom ?? '' }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        {{-- SECTION TYPE DE RÉSERVATION --}}
+                        <div class="form-section">
+                            <div class="form-section-title">
+                                <i class="bi bi-bookmark-fill"></i> Type de réservation
+                            </div>
+                            <div class="mb-0">
+                                <label class="form-label">
+                                    <i class="bi bi-bookmark-fill text-muted"></i>
+                                    Type <span class="required">*</span>
+                                </label>
+                                <select name="type_reservation_id" id="type_reservation" class="form-select" required>
+                                    <option value="">-- Choisir un type --</option>
+                                    @foreach($types as $type)
+                                        <option value="{{ $type->id }}"
+                                            data-libelle="{{ strtolower($type->libelle) }}"
+                                            {{ old('type_reservation_id') == $type->id ? 'selected' : '' }}>
+                                            {{ $type->libelle }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        {{-- SECTION DATES --}}
+                        <div class="form-section">
+                            <div class="form-section-title">
+                                <i class="bi bi-calendar-event-fill"></i> Dates & Horaires
+                            </div>
+
+                            {{-- DATE DEBUT --}}
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="bi bi-calendar3 text-muted"></i>
+                                    Date de début <span class="required">*</span>
+                                </label>
+                                <input type="text" name="date_debut" id="date_debut" class="form-control"
+                                       placeholder="Choisir une date" value="{{ old('date_debut') }}" required>
+                            </div>
+
+                            {{-- DATE FIN (cachée pour passage) --}}
+                            <div class="mb-3" id="bloc_date_fin">
+                                <label class="form-label">
+                                    <i class="bi bi-calendar3-fill text-muted"></i>
+                                    Date de fin <span class="required">*</span>
+                                </label>
+                                <input type="text" name="date_fin" id="date_fin" class="form-control"
+                                       placeholder="Choisir une date" value="{{ old('date_fin') }}">
+                            </div>
+
+                            {{-- HEURES (visibles uniquement pour passage) --}}
+                            <div class="d-none" id="bloc_heures">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">
+                                            <i class="bi bi-clock text-muted"></i>
+                                            Heure d'arrivée <span class="required">*</span>
+                                        </label>
+                                        <input type="time" name="heure_debut" id="heure_debut" class="form-control"
+                                               value="{{ old('heure_debut') }}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">
+                                            <i class="bi bi-clock-fill text-muted"></i>
+                                            Heure de départ <span class="required">*</span>
+                                        </label>
+                                        <input type="time" name="heure_fin" id="heure_fin" class="form-control"
+                                               value="{{ old('heure_fin') }}">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- SECTION CHAMBRE --}}
+                        <div class="form-section">
+                            <div class="form-section-title">
+                                <i class="bi bi-door-open-fill"></i> Chambre
+                            </div>
+
+                            {{-- TYPE DE CHAMBRE --}}
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="bi bi-house-fill text-muted"></i>
+                                    Type de chambre <span class="required">*</span>
+                                </label>
+                                <select id="type_chambre" name="type_chambre_id" class="form-select" required>
+                                    <option value="">-- Choisir un type --</option>
+                                    @foreach($datas as $data)
+                                        <option value="{{ $data->id }}" {{ old('type_chambre_id') == $data->id ? 'selected' : '' }}>
+                                            {{ $data->libelle }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            {{-- CHAMBRE --}}
+                            <div class="mb-0">
+                                <label class="form-label">
+                                    <i class="bi bi-door-open-fill text-muted"></i>
+                                    Chambre <span class="required">*</span>
+                                </label>
+                                <select name="chambre_id" id="chambre" class="form-select" required>
+                                    <option value="">-- Choisir les dates et le type d'abord --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        {{-- RECAP PRIX --}}
+                        <div class="price-recap">
+                            <div class="recap-grid">
+                                <div class="recap-item">
+                                    <div class="recap-label" id="recap_label_duree">Nuits</div>
+                                    <div class="recap-value" id="jours">0</div>
+                                </div>
+                                <div class="recap-item">
+                                    <div class="recap-label">Prix unitaire</div>
+                                    <div class="recap-value" id="prix">0 F</div>
+                                </div>
+                                <div class="recap-item">
+                                    <div class="recap-label">Total</div>
+                                    <div class="recap-value total-value" id="total">0 F</div>
+                                </div>
+                            </div>
+                            <div id="message_erreur" class="text-danger"></div>
+                        </div>
+
+                        {{-- BOUTONS --}}
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button type="submit" class="btn-create">
+                                <i class="bi bi-check-lg"></i> Créer la réservation
+                            </button>
+                            <a href="{{ route('admin.reservations.index') }}" class="btn-cancel">
+                                <i class="bi bi-x-lg"></i> Annuler
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
         </div>
-        <div id="recap_passage" class="d-none">
-            <p class="mb-1">Heures : <strong id="heures_calc">0</strong></p>
-        </div>
-        <p class="mb-1">Prix unitaire : <strong id="prix">0</strong> F</p>
-        <p class="mb-1">Total : <strong id="total">0</strong> F</p>
-        <div id="message_erreur" class="text-danger mt-1"></div>
-    </div>
 
-    {{-- BOUTONS --}}
-    <div class="mt-3">
-        <button class="btn btn-primary">Créer</button>
-        <a href="{{ route('admin.reservations.index') }}" class="btn btn-light">Annuler</a>
+        {{-- SIDEBAR INFO --}}
+        <div class="col-lg-4">
+            <div class="info-sidebar">
+                <div class="card-body">
+
+                    <h6>
+                        <i class="bi bi-list-check"></i>
+                        Étapes à suivre
+                    </h6>
+
+                    <ul class="steps-list">
+                        <li>
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <strong>Choisir le client</strong>
+                                <span>Sélectionnez le client pour qui la réservation est effectuée</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <strong>Type de réservation</strong>
+                                <span>Séjour (nuitée) ou passage (à l'heure)</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <strong>Dates & horaires</strong>
+                                <span>Définissez la période de séjour ou les heures de passage</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <strong>Chambre disponible</strong>
+                                <span>Sélectionnez le type puis la chambre disponible</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <strong>Vérifier et créer</strong>
+                                <span>Vérifiez le récap prix et confirmez la création</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+
     </div>
-</form>
+</div>
 
 {{-- Flatpickr JS --}}
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -146,6 +757,7 @@
         const message         = document.getElementById('message_erreur');
         const recapSejour     = document.getElementById('recap_sejour');
         const recapPassage    = document.getElementById('recap_passage');
+        const recapLabelDuree = document.getElementById('recap_label_duree');
 
         // ── Flatpickr instances
         let fpDebut = flatpickr('#date_debut', {
@@ -187,12 +799,11 @@
             if (isPassage()) {
                 blocDateFin.classList.add('d-none');
                 blocHeures.classList.remove('d-none');
-                recapSejour.classList.add('d-none');
-                recapPassage.classList.remove('d-none');
+                recapLabelDuree.innerText = 'Heures';
                 document.querySelector('[name="date_fin"]').removeAttribute('required');
                 heureDebut.setAttribute('required', 'required');
                 heureFin.setAttribute('required', 'required');
-                
+
                 // Synchronise date_fin = date_debut
                 if (getDateDebut()) {
                     fpFin.setDate(getDateDebut());
@@ -200,8 +811,7 @@
             } else {
                 blocDateFin.classList.remove('d-none');
                 blocHeures.classList.add('d-none');
-                recapSejour.classList.remove('d-none');
-                recapPassage.classList.add('d-none');
+                recapLabelDuree.innerText = 'Nuits';
                 document.querySelector('[name="date_fin"]').setAttribute('required', 'required');
                 heureDebut.removeAttribute('required');
                 heureFin.removeAttribute('required');
@@ -264,7 +874,6 @@
             fetch(`${urlDatesRes}?chambre_id=${chambreId}`)
                 .then(res => res.json())
                 .then(plages => {
-                    // Flatpickr accepte des plages {from, to}
                     fpDebut.set('disable', plages);
                     fpFin.set('disable', plages);
                 })
@@ -284,8 +893,8 @@
 
             if (!tarif) {
                 message.innerText = 'Tarif non défini pour cette combinaison.';
-                prixEl.innerText = '0';
-                totalEl.innerText = '0';
+                prixEl.innerText = '0 F';
+                totalEl.innerText = '0 F';
                 return;
             }
 
@@ -302,9 +911,9 @@
                     return;
                 }
 
-                heuresEl.innerText  = heures.toFixed(1);
-                prixEl.innerText    = tarif.prix;
-                totalEl.innerText   = Math.round(heures * tarif.prix);
+                joursEl.innerText   = heures.toFixed(1);
+                prixEl.innerText    = Number(tarif.prix).toLocaleString() + ' F';
+                totalEl.innerText   = Number(Math.round(heures * tarif.prix)).toLocaleString() + ' F';
 
             } else {
                 const dateDebut = getDateDebut();
@@ -317,9 +926,9 @@
                     return;
                 }
 
-                joursEl.innerText  = nuits;
-                prixEl.innerText   = tarif.prix;
-                totalEl.innerText  = nuits * tarif.prix;
+                joursEl.innerText   = nuits;
+                prixEl.innerText    = Number(tarif.prix).toLocaleString() + ' F';
+                totalEl.innerText   = Number(nuits * tarif.prix).toLocaleString() + ' F';
             }
         }
 
@@ -339,7 +948,6 @@
         });
 
         typeChambre.addEventListener('change', triggerUpdate);
-
         chambreSelect.addEventListener('change', () => {
             updateDatesGrisees();
             calculerPrix();
@@ -352,4 +960,5 @@
         toggleModePassage();
     });
 </script>
+
 @endsection

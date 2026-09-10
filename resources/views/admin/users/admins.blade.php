@@ -20,7 +20,6 @@
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>#ID</th>
                         <th>Nom</th>
                         <th>Email</th>
                         <th>Rôle</th>
@@ -32,7 +31,6 @@
                 <tbody>
                     @forelse($admins as $admin)
                     <tr>
-                        <td class="text-muted">#{{ $admin->id }}</td>
                         <td>
                             <div class="d-flex align-items-center gap-2">
                                 <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"

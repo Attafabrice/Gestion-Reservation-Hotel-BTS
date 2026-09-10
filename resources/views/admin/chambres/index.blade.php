@@ -19,7 +19,6 @@
     <table class="table table-bordered table-striped">
         <thead>
             <tr>
-                <th>#ID</th>
                 <th>Numéro</th>
                 <th>Étage</th>
                 <th>Capacité</th>
@@ -34,7 +33,6 @@
         <tbody>
             @forelse($chambres as $chambre)
             <tr>
-                <td>{{ $chambre->id }}</td>
                 <td>{{ $chambre->numero }}</td>
                 <td>{{ $chambre->etage ?? '—' }}</td>
                 <td>{{ $chambre->capacite ?? '—' }}</td>
@@ -59,12 +57,12 @@
                 </td>
                 <td>
                     <div class="d-flex gap-1">
-                        {{-- ✅ Éditer --}}
+                        {{-- Éditer --}}
                         <a href="{{ route('admin.chambres.edit', $chambre->id) }}"
                            class="btn btn-sm btn-warning" title="Éditer">
                             <i class="bi bi-pencil"></i>
                         </a>
-                        {{-- ✅ Supprimer --}}
+                        {{-- Supprimer --}}
                         <form action="{{ route('admin.chambres.destroy', $chambre->id) }}"
                               method="POST"
                               onsubmit="return confirm('Supprimer cette chambre ?')">

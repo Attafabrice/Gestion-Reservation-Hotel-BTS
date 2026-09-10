@@ -21,7 +21,6 @@
 <table class="table table-bordered">
     <thead class="table-dark">
         <tr>
-            <th>ID</th>
             <th>Nom</th>
             <th>Description</th>
             <th>Statut</th>
@@ -31,7 +30,6 @@
     <tbody>
         @foreach($roles as $role)
             <tr>
-                <td>{{ $role->id }}</td>
                 <td>{{ $role->nom }}</td>
                 <td>{{ $role->description }}</td>
                 <td>
