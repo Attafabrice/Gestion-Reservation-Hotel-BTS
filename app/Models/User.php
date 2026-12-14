@@ -3,13 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes, HasRoles;
 
     protected $fillable = [
         'nom',
@@ -17,7 +19,6 @@ class User extends Authenticatable
         'email',
         'telephone',
         'password',
-        'role_id',
         'statut',
     ];
 
@@ -29,15 +30,12 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
-
-    public function role(){
-        return $this->belongsTo(Role::class);
+    public function reservations(){
+        return $this->hasMany(Reservation::class);
     }
-
     public function isAdmin(): bool{
-        return optional($this->role)->nom === 'admin';
+        return $this->hasRole('admin');
     }
-
     public function isActive(): bool{
         return $this->statut === 'actif';
     }

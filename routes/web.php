@@ -134,7 +134,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 
     // Gestion des rôles
     Route::resource('roles', RoleController::class)->except(['show']);
-    Route::patch('/roles/{role}/toggle', [RoleController::class, 'toggleStatus'])->name('roles.toggle');
 
     // Gestion des contacts (messages)
     Route::prefix('contacts')->name('contacts.')->group(function () {

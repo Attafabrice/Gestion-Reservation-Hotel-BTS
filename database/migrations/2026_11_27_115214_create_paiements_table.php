@@ -9,18 +9,17 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('paiements', function (Blueprint $table) {
+    public function up(): void{
+       Schema::create('paiements', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('reservation_id')->constrained('reservations')->onDelete('cascade');
-            $table->integer('montant');
-            $table->enum('mode_paiement', ['especes','carte','mobile'])->default('especes');
+            $table->foreignId('reservation_id')->constrained('reservations')->restrictOnDelete();
+            $table->unsignedInteger('montant');
+            $table->enum('mode_paiement', ['especes', 'carte', 'mobile'])->default('especes');
             $table->enum('statut', ['paye', 'partiel', 'impaye'])->default('impaye');
-            $table->string('reference_transaction')->nullable();
+            $table->string('reference_transaction')->nullable()->unique();
             $table->dateTime('date_paiement')->nullable();
             $table->timestamps();
-        });
+        }); 
     }
 
     /**

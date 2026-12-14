@@ -5,35 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Grandoria')</title>
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Vendor CSS Files (locaux, comme la charte) -->
+    <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
     @stack('styles')
 
     <style>
+        :root {
+            --header-bg: #436e62;
+            --nav-mobile-bg: #345b50;
+        }
+
         body {
-            background-color: #f4f6f9;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
-        .auth-navbar {
-            background-color: #1e2a38;
+        /* Header conforme à la charte */
+        .header {
+            background: var(--header-bg);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
-        .auth-navbar .navbar-brand span {
-            font-size: 1.2rem;
-            font-weight: 600;
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .header .btn-back {
+            color: rgba(255,255,255,0.9);
+            border: 1px solid rgba(255,255,255,0.5);
+            background: transparent;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .header .btn-back:hover {
             color: #fff;
-        }
-
-        .auth-navbar .logo-img {
-            max-width: 36px;
-            height: auto;
+            border-color: #fff;
+            background: rgba(255,255,255,0.1);
         }
 
         .auth-wrapper {
@@ -53,34 +77,37 @@
             padding: 2rem;
         }
 
-        .auth-footer {
-            background-color: #fff;
-            border-top: 1px solid #e0e0e0;
-            padding: 12px 24px;
+        /* Footer conforme à la charte */
+        .footer.dark-background {
+            background: var(--header-bg); /* #436e62 */
+            color: rgba(255,255,255,0.8);
+        }
+
+        .footer .copyright {
             font-size: 0.85rem;
-            color: #6c757d;
             text-align: center;
+        }
+
+        .footer .copyright a {
+            color: #fff;
         }
     </style>
 </head>
 <body>
 
-    <!-- Navbar légère -->
-    <nav class="navbar auth-navbar">
+    <!-- HEADER (aligné sur la charte) -->
+    <header class="header">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2"
-               href="{{ route('client.accueil') }}">
-                <img src="{{ asset('img/logo-hotel.png') }}" alt="logo" class="logo-img">
-                <span>Grandoria</span>
+            <a href="{{ route('client.accueil') }}" class="logo">
+                <img src="{{ asset('img/logo-hotel.png') }}" alt="logo-hotel">
             </a>
-            <a href="{{ route('client.accueil') }}"
-               class="btn btn-sm btn-outline-light">
+            <a href="{{ route('client.accueil') }}" class="btn-back">
                 <i class="bi bi-arrow-left"></i> Retour au site
             </a>
         </div>
-    </nav>
+    </header>
 
-    <!-- Alertes -->
+    <!-- ALERTES (identiques à la charte) -->
     <div class="container mt-3">
         @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -94,23 +121,30 @@
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         @endif
+        @if(session('info'))
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>{{ session('info') }}
+            </div>
+        @endif
     </div>
 
-    <!-- Contenu -->
+    <!-- CONTENU -->
     <div class="auth-wrapper">
         <div class="container">
             @yield('content')
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="auth-footer">
-        © {{ date('Y') }} Grandoria. Tous droits réservés.
+    <!-- FOOTER (aligné sur la charte) -->
+    <footer class="footer dark-background">
+        <div class="copyright">
+            <div class="container text-center">
+                © Copyright <strong><span>Grandoria</span></strong>. Tous droits réservés
+            </div>
+        </div>
     </footer>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+    <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     @stack('scripts')
 </body>
 </html>

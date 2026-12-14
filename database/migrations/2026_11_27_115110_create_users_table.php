@@ -9,21 +9,20 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('users', function (Blueprint $table) {
+    public function up(): void{
+       Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
             $table->string('prenoms');
             $table->string('email')->unique();
+            $table->string('telephone', 20);
             $table->string('password');
-            $table->string('telephone');
-            $table->foreignId('role_id')->constrained('roles')->onDelete('cascade');
-            $table->enum('statut', ['actif', 'inactif'])->default('actif');
+            $table->enum('statut', ['actif', 'inactif'])->default('actif')->index();
             $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
-        });
+            $table->softDeletes();
+        });;
     }
 
     /**

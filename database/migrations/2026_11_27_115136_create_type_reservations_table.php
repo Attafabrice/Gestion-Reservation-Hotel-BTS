@@ -11,12 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('tarifs', function (Blueprint $table) {
+        Schema::create('type_reservations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('type_chambre_id')->constrained('type_chambres')->onDelete('cascade');
-            $table->foreignId('type_reservation_id')->constrained('type_reservations')->onDelete('cascade');
-            $table->integer('prix');
-            $table->unique(['type_chambre_id', 'type_reservation_id']);
+            $table->string('libelle')->unique();
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }
@@ -26,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('tarifs');
+        Schema::dropIfExists('type_reservations');
     }
 };

@@ -9,13 +9,12 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('type_chambres', function (Blueprint $table) {
+    public function up(): void{
+       Schema::create('type_chambres', function (Blueprint $table) {
             $table->id();
-            $table->string('libelle');// standard, luxe, vip
+            $table->string('libelle')->unique();
             $table->text('description')->nullable();
-            $table->json('equipements'); //mini tableau pour être recupérer après 
+            $table->json('equipements');
             $table->timestamps();
         });
     }

@@ -2,10 +2,49 @@
 
 @section('title', 'Inscription')
 
+@push('styles')
+<style>
+    /* Titre de page auth */
+    .auth-title {
+        color: var(--header-bg, #436e62);
+        font-weight: 600;
+        text-align: center;
+    }
+
+    /* Bouton charte (remplace btn-primary) */
+    .btn-grandoria {
+        background-color: var(--header-bg, #436e62);
+        border-color: var(--header-bg, #436e62);
+        color: #fff;
+        font-weight: 500;
+        padding: 10px;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+    .btn-grandoria:hover,
+    .btn-grandoria:focus {
+        background-color: var(--nav-mobile-bg, #345b50);
+        border-color: var(--nav-mobile-bg, #345b50);
+        color: #fff;
+    }
+
+    /* Liens charte */
+    .link-grandoria {
+        color: var(--header-bg, #436e62);
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    .link-grandoria:hover {
+        color: var(--nav-mobile-bg, #345b50);
+        text-decoration: underline;
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="row justify-content-center">
     <div class="col-md-7 col-lg-6">
-        <h1 class="mb-4">Inscription</h1>
+        <h1 class="auth-title mb-4">Inscription</h1>
 
         <div class="card">
             <div class="card-body">
@@ -22,6 +61,7 @@
                             name="nom"
                             class="form-control @error('nom') is-invalid @enderror"
                             value="{{ old('nom') }}"
+                            placeholder="Votre nom"
                             required
                         >
                         @error('nom')
@@ -38,6 +78,7 @@
                             name="prenoms"
                             class="form-control @error('prenoms') is-invalid @enderror"
                             value="{{ old('prenoms') }}"
+                            placeholder="Vos prénoms"
                             required
                         >
                         @error('prenoms')
@@ -54,6 +95,7 @@
                             name="email"
                             class="form-control @error('email') is-invalid @enderror"
                             value="{{ old('email') }}"
+                            placeholder="vous@exemple.com"
                             required
                         >
                         @error('email')
@@ -70,6 +112,7 @@
                             name="telephone"
                             class="form-control @error('telephone') is-invalid @enderror"
                             value="{{ old('telephone') }}"
+                            placeholder="+225 XX XX XX XX XX"
                             required
                         >
                         @error('telephone')
@@ -86,6 +129,7 @@
                                 type="password"
                                 name="password"
                                 class="form-control @error('password') is-invalid @enderror"
+                                placeholder="••••••••"
                                 required
                             >
                             @error('password')
@@ -100,6 +144,7 @@
                                 type="password"
                                 name="password_confirmation"
                                 class="form-control"
+                                placeholder="••••••••"
                                 required
                             >
                         </div>
@@ -108,15 +153,15 @@
                     <hr class="my-4">
 
                     {{-- SUBMIT --}}
-                    <button type="submit" class="btn btn-primary w-100">
+                    <button type="submit" class="btn btn-grandoria w-100">
                         Créer un compte
                     </button>
                 </form>
 
-                {{-- LOGIN LINK --}}
-                {{-- <p class="text-muted small mt-3 mb-0">
-                    Déjà inscrit ? <a href="{{ route('login') }}">Connexion</a>
-                </p> --}}
+                {{-- LOGIN LINK (désactivé tant que la route n'est pas active) --}}
+                <p class="text-muted small mt-3 mb-0 text-center">
+                    Déjà inscrit ? <a href="{{ route('login') }}" class="link-grandoria">Connexion</a>
+                </p>
 
             </div>
         </div>
