@@ -3,22 +3,23 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\User;
-use App\Models\Role;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 class UserController extends BaseController
 { 
     //  Liste des utilisateurs exclure les admins de la liste clients
     public function index(){
-        $users = User::whereHas('role', fn($q) => $q->where('nom', '!=', 'admin'))
+        $users = User::with('roles')
+                    ->whereDoesntHave('roles', fn($q) => $q->where('name', 'admin'))
                     ->latest()->paginate(10);
         return view('admin.users.index', compact('users'));
     }
         // admins() — liste uniquement les admins
     public function admins(){
-        $admins = User::whereHas('role', fn($q) => $q->where('nom', 'admin'))
+        $admins = User::with('roles')->role('admin')
                     ->latest()->paginate(10);
         return view('admin.users.admins', compact('admins'));
     }
@@ -36,19 +37,19 @@ class UserController extends BaseController
             'prenoms' => ['required','string','max:25'],
             'email' => ['required','email','unique:users,email'],
             'telephone' => ['required','string','max:10'],
-            'role_id' => ['required','exists:roles,id'],
+            'role' => ['required','exists:roles,name'],
             'password' => ['required','string','min:6','confirmed'],
         ]);
 
-        User::create([
+        $user = User::create([
             'nom'  => $request->nom,
             'prenoms'  => $request->prenoms,
             'email'  => $request->email,
             'telephone'  =>$request->telephone,
             'password'  => Hash::make(($request->password)),
-            'role_id'  => $request->role_id,
             'statut'  => 'actif',
         ]);
+        $user->assignRole($request->role);
 
         return redirect()->route('admin.users.index')->with('success', 'Utilisateur créé avec succès !');
     }
@@ -67,7 +68,7 @@ class UserController extends BaseController
             'prenoms' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
             'telephone' => 'required|string|max:20',
-            'role_id' => 'required|exists:roles,id',
+            'role' => 'required|exists:roles,name',
         ]);
 
         $user->update([
@@ -75,8 +76,8 @@ class UserController extends BaseController
             'prenoms' => $request->prenoms,
             'email' => $request->email,
             'telephone' => $request->telephone,
-            'role_id' => $request->role_id,
         ]);
+        $user->syncRoles([$request->role]);
         return redirect()->route('admin.users.index')->with('success', 'Utilisateur mis à jour avec succès !');
     }
 

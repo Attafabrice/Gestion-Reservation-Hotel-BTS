@@ -288,15 +288,15 @@
                 <div class="credits">Designed by <a href="DezignextAgency" target="_blank">DezignextAgency</a></div>
             </div>
             <div class="social-links order-first order-lg-last mb-3 mb-lg-0">
-                <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
-                <a href="https://www.facebook.com/profile.php?id=61561498340352" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="{{ config('social.facebook') ?: '#' }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="{{ config('social.linkedin') ?: '#' }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
             </div>
         </div>
     </div>
 </footer>
+@include('partials.floating-buttons')
 
+<script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('vendor/aos/aos.js') }}"></script>
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>

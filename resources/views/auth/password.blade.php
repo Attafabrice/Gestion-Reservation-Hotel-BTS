@@ -95,7 +95,13 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-grandoria w-100 mt-4">
+                        {{-- RECAPTCHA --}}
+                        <div class="mb-3 mt-4">
+                            <x-recaptcha />
+                        </div>
+
+                        {{-- SUBMIT --}}
+                        <button type="submit" class="btn btn-grandoria w-100">
                             Mettre à jour
                         </button>
                     </form>

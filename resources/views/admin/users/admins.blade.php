@@ -4,92 +4,170 @@
 
 @section('admin-content')
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+{{-- En-tête de page --}}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
     <div>
-        <h2 class="mb-1 fw-bold">Administrateurs</h2>
-        <p class="text-muted mb-0">Liste des comptes avec accès administration</p>
+        <h3 class="mb-0 fw-semibold" style="color: var(--sidebar-bg, #1e2a38);">
+            <i class="bi bi-person-gear me-2"></i>Administrateurs
+        </h3>
+        <small class="text-muted">
+            {{ $admins->total() }} compte{{ $admins->total() > 1 ? 's' : '' }} avec accès administration
+        </small>
     </div>
     <a href="{{ route('admin.users.create') }}" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i> Nouvel admin
+        <i class="bi bi-plus-lg me-1"></i>Nouvel admin
     </a>
 </div>
 
-<div class="card border-0 shadow-sm rounded-3">
+{{-- Carte tableau --}}
+<div class="card border-0 shadow-sm" style="border-radius:12px;">
     <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
-                    <tr>
-                        <th>Nom</th>
-                        <th>Email</th>
-                        <th>Rôle</th>
-                        <th>Statut</th>
-                        <th>Créé le</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($admins as $admin)
-                    <tr>
-                        <td>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
-                                     style="width:32px;height:32px;font-size:.8rem;flex-shrink:0">
-                                    {{ strtoupper(substr($admin->nom ?? $admin->name, 0, 1)) }}
-                                </div>
-                                {{ $admin->nom ?? $admin->name }}
-                            </div>
-                        </td>
-                        <td>{{ $admin->email }}</td>
-                        <td>
-                            <span class="badge bg-primary">
-                                {{ $admin->role->libelle ?? '—' }}
-                            </span>
-                        </td>
-                        <td>
-                            @if($admin->statut === 'actif')
-                                <span class="badge bg-success">Actif</span>
-                            @else
-                                <span class="badge bg-danger">Inactif</span>
-                            @endif
-                        </td>
-                        <td>{{ $admin->created_at->format('d/m/Y') }}</td>
-                        <td>
-                            <div class="d-flex gap-1">
-                                <a href="{{ route('admin.users.edit', $admin) }}"
-                                   class="btn btn-sm btn-outline-secondary">
-                                    <i class="bi bi-pencil"></i>
-                                </a>
-                                {{-- Ne pas pouvoir supprimer son propre compte --}}
-                                @if($admin->id !== auth()->id())
-                                <form method="POST"
-                                      action="{{ route('admin.users.destroy', $admin) }}"
-                                      onsubmit="return confirm('Supprimer cet administrateur ?')">
-                                    @csrf @method('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
-                                </form>
-                                @endif
-                            </div>
-                        </td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="7" class="text-center text-muted py-5">
-                            <i class="bi bi-person-gear fs-2 d-block mb-2"></i>
-                            Aucun administrateur trouvé
-                        </td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+
+        @if($admins->isEmpty())
+            {{-- État vide --}}
+            <div class="text-center text-muted py-5">
+                <i class="bi bi-person-gear fs-1 d-block mb-2 opacity-50"></i>
+                <p class="mb-2">Aucun administrateur trouvé.</p>
+                <a href="{{ route('admin.users.create') }}" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-plus-lg me-1"></i>Créer le premier admin
+                </a>
+            </div>
+        @else
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr style="background:#f8f9fb; border-bottom:1px solid #e0e0e0;">
+                            <th class="ps-4 py-3" style="font-size:.75rem; text-transform:uppercase; letter-spacing:.5px; color:#6c757d; font-weight:600;">
+                                Nom
+                            </th>
+                            <th class="py-3" style="font-size:.75rem; text-transform:uppercase; letter-spacing:.5px; color:#6c757d; font-weight:600;">
+                                Email
+                            </th>
+                            <th class="py-3" style="font-size:.75rem; text-transform:uppercase; letter-spacing:.5px; color:#6c757d; font-weight:600;">
+                                Rôle
+                            </th>
+                            <th class="py-3" style="font-size:.75rem; text-transform:uppercase; letter-spacing:.5px; color:#6c757d; font-weight:600;">
+                                Statut
+                            </th>
+                            <th class="py-3" style="font-size:.75rem; text-transform:uppercase; letter-spacing:.5px; color:#6c757d; font-weight:600;">
+                                Créé le
+                            </th>
+                            <th class="pe-4 py-3 text-end" style="font-size:.75rem; text-transform:uppercase; letter-spacing:.5px; color:#6c757d; font-weight:600;">
+                                Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($admins as $admin)
+                            @php
+                                $displayName = $admin->nom ?? $admin->name;
+                                $isSelf      = $admin->id === auth()->id();
+                            @endphp
+                            <tr style="border-bottom:1px solid #f0f0f0;">
+                                {{-- Nom + avatar --}}
+                                <td class="ps-4 py-3">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 fw-semibold"
+                                             style="width:36px; height:36px; background:rgba(30,42,56,.08); color:#1e2a38; font-size:.85rem;">
+                                            {{ strtoupper(substr($displayName, 0, 1)) }}
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold" style="color:#1e2a38;">
+                                                {{ $displayName }}
+                                            </div>
+                                            @if($isSelf)
+                                                <span class="d-inline-flex align-items-center gap-1"
+                                                      style="font-size:.7rem; color:#6c757d;">
+                                                    <i class="bi bi-person-check-fill" style="font-size:.65rem;"></i>vous
+                                                </span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </td>
+
+                                {{-- Email --}}
+                                <td class="py-3">
+                                    <a href="mailto:{{ $admin->email }}"
+                                       class="text-decoration-none"
+                                       style="color:#495057; font-size:.9rem;">
+                                        {{ $admin->email }}
+                                    </a>
+                                </td>
+
+                                {{-- Rôle --}}
+                                <td class="py-3">
+                                    @php $roles = $admin->getRoleNames(); @endphp
+                                    @if($roles->isEmpty())
+                                        <span class="text-muted">—</span>
+                                    @else
+                                        @foreach($roles as $roleName)
+                                            <span class="badge rounded-pill me-1"
+                                                  style="background:rgba(30,42,56,.08); color:#1e2a38; font-weight:600; padding:.4em .75em;">
+                                                <i class="bi bi-shield me-1" style="font-size:.65rem;"></i>{{ $roleName }}
+                                            </span>
+                                        @endforeach
+                                    @endif
+                                </td>
+
+                                {{-- Statut --}}
+                                <td class="py-3">
+                                    @if($admin->statut === 'actif')
+                                        <span class="badge rounded-pill"
+                                              style="background:rgba(30,142,90,.12); color:#1e8e5a; font-weight:600; padding:.4em .75em;">
+                                            <i class="bi bi-check-circle-fill me-1" style="font-size:.65rem;"></i>Actif
+                                        </span>
+                                    @else
+                                        <span class="badge rounded-pill"
+                                              style="background:rgba(179,45,46,.1); color:#b32d2e; font-weight:600; padding:.4em .75em;">
+                                            <i class="bi bi-slash-circle me-1" style="font-size:.65rem;"></i>Inactif
+                                        </span>
+                                    @endif
+                                </td>
+
+                                {{-- Date --}}
+                                <td class="py-3" style="color:#6c757d; font-size:.875rem;">
+                                    <i class="bi bi-calendar3 me-1" style="font-size:.75rem;"></i>
+                                    {{ $admin->created_at->format('d/m/Y') }}
+                                </td>
+
+                                {{-- Actions --}}
+                                <td class="pe-4 py-3 text-end">
+                                    <div class="d-inline-flex gap-1">
+                                        <a href="{{ route('admin.users.edit', $admin) }}"
+                                           class="btn btn-sm btn-outline-secondary"
+                                           title="Modifier">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        @unless($isSelf)
+                                            <form method="POST"
+                                                  action="{{ route('admin.users.destroy', $admin) }}"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('Supprimer l\'administrateur « {{ $displayName }} » ?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger"
+                                                        title="Supprimer">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        @endunless
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
     </div>
 </div>
 
+{{-- Pagination --}}
 @if($admins->hasPages())
-    <div class="mt-3">{{ $admins->links() }}</div>
+    <div class="mt-4 d-flex justify-content-center">
+        {{ $admins->links('pagination::bootstrap-5') }}
+    </div>
 @endif
 
 @endsection

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Rules\Recaptcha;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
@@ -21,9 +22,10 @@ class AuthController extends Controller
        public function store(Request $request){
         // dd('store() appelé', $request->all(), Auth::check());
         $credentials = $request->validate([
-            'email'    => ['required', 'email'],
-            'password' => ['required'],
-        ]);
+            'email'                => ['required', 'email'],
+            'password'             => ['required'],
+            'g-recaptcha-response' => Recaptcha::rules(),
+        ], Recaptcha::messages());
 
         $remember = $request->boolean('remember');
 

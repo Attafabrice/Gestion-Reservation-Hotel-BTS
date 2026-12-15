@@ -161,8 +161,49 @@
     .admin-content .table tbody tr:hover {
         background: #fafbfc;
     }
-
-        /* ══════════════════════════════
+    /* Tableaux */
+    .admin-content .table > :not(caption) > * > * {
+        border-bottom-color: #f0f0f0;
+    }
+    .admin-content .table tbody tr:hover {
+        background: #fafbfc;
+    }
+    .admin-content .btn-outline-danger:hover {
+        background: #b32d2e;
+        border-color: #b32d2e;
+        color: #fff;
+    }
+    .admin-content .btn-outline-secondary:hover {
+        background: #6c757d;
+        border-color: #6c757d;
+        color: #fff;
+    }
+    .admin-content .form-control:focus,
+    .admin-content .form-select:focus {
+        border-color: #1e2a38;
+        box-shadow: 0 0 0 .2rem rgba(30, 42, 56, .12);
+    }
+    .admin-content .form-label {
+        color: #1e2a38;
+        font-size: .875rem;
+    }
+    .admin-content .btn-primary {
+        background: #1e2a38;
+        border-color: #1e2a38;
+    }
+    .admin-content .btn-primary:hover {
+        background: #2a3a4f;
+        border-color: #2a3a4f;
+    }
+    .admin-content .btn-outline-success:hover {
+    background: #1e8e5a;
+    border-color: #1e8e5a;
+    color: #fff;
+    }
+    .admin-content .table tbody tr:hover {
+        background: #fafbfc;
+    }
+            /* ══════════════════════════════
            TABLETTE  768px – 991px
            Sidebar icon-only (64px)
         ══════════════════════════════ */

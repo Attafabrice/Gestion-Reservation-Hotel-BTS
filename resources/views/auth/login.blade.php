@@ -94,6 +94,11 @@
                         </label>
                     </div>
 
+                    {{-- RECAPTCHA --}}
+                    <div class="mb-3">
+                        <x-recaptcha />
+                    </div>
+
                     {{-- BUTTON --}}
                     <button type="submit" class="btn btn-grandoria w-100">
                         Se connecter

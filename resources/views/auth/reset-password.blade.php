@@ -99,10 +99,15 @@
                         >
                     </div>
 
+                    {{-- RECAPTCHA --}}
+                    <div class="mb-3">
+                        <x-recaptcha />
+                    </div>
+
+                    {{-- SUBMIT --}}
                     <button type="submit" class="btn btn-grandoria w-100">
                         Réinitialiser
                     </button>
-                </form>
 
                 <div class="mt-3 text-center">
                     <a href="{{ route('login') }}" class="small link-grandoria">Retour connexion</a>

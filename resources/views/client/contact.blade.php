@@ -417,6 +417,11 @@
                                     <small class="text-danger">{{ $message }}</small>
                                 @enderror
                             </div>
+                            
+                            {{-- RECAPTCHA --}}
+                            <div class="col-12">
+                                <x-recaptcha />
+                            </div>
 
                             <div class="col-12">
                                 <button type="submit" class="btn-submit">

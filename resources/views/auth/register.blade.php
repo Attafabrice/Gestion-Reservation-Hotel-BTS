@@ -149,8 +149,14 @@
                             >
                         </div>
                     </div>
-
                     <hr class="my-4">
+
+                     <hr class="my-4">
+
+                    {{-- RECAPTCHA --}}
+                    <div class="mb-3">
+                        <x-recaptcha />
+                    </div>
 
                     {{-- SUBMIT --}}
                     <button type="submit" class="btn btn-grandoria w-100">
