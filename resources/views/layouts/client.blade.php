@@ -289,7 +289,7 @@
             </div>
             <div class="social-links order-first order-lg-last mb-3 mb-lg-0">
                 <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
-                <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61561498340352" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
                 <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
                 <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
             </div>
