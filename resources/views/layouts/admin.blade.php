@@ -98,7 +98,69 @@
             display:none; position:fixed; inset:0;
             background:rgba(0,0,0,.5); z-index:1040;
         }
-        body.sidebar-open .sidebar-overlay { display:block; }
+        body.sidebar-open .sidebar-overlay { 
+            display:block; 
+        }
+    /* ── CARTES & FORMULAIRES ── */
+    .admin-content .card {
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(30, 42, 56, .06);
+    }
+    .admin-content .card-header {
+        background: #fff;
+        border-bottom: 1px solid #e0e0e0;
+        font-weight: 600;
+        color: #1e2a38;
+    }
+    .admin-content .form-label {
+        color: #1e2a38;
+    }
+    .admin-content .form-control:focus,
+    .admin-content .form-select:focus {
+        border-color: #1e2a38;
+        box-shadow: 0 0 0 .2rem rgba(30, 42, 56, .12);
+    }
+    .admin-content .page-title {
+        color: #1e2a38;
+        font-weight: 600;
+    }
+    .admin-content .btn-primary {
+        background: #1e2a38;
+        border-color: #1e2a38;
+    }
+    .admin-content .btn-primary:hover {
+        background: #2a3a4f;
+        border-color: #2a3a4f;
+    }
+    .admin-content .btn-outline-secondary {
+        color: #6c757d;
+        border-color: #cfd6dd;
+    }
+    .admin-content .btn-outline-secondary:hover {
+        background: #6c757d;
+        border-color: #6c757d;
+        color: #fff;
+    }
+    .admin-content .btn-success {
+    background: #1e8e5a;
+    border-color: #1e8e5a;
+    }
+    .admin-content .btn-success:hover {
+        background: #187a4c;
+        border-color: #187a4c;
+    }
+    .admin-content .btn-outline-danger:hover {
+    background: #b32d2e;
+    border-color: #b32d2e;
+    color: #fff;
+    }
+    .admin-content .table > :not(caption) > * > * {
+        border-bottom-color: #f0f0f0;
+    }
+    .admin-content .table tbody tr:hover {
+        background: #fafbfc;
+    }
 
         /* ══════════════════════════════
            TABLETTE  768px – 991px
